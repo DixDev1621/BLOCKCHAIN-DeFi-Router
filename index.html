@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeFi Router Portal</title>
+  <link rel="icon" href="Defi logo 2.png">
+  <style>
+    /* ===== GENERAL RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+      background: linear-gradient(135deg, #0f0c29, #1a103d, #32185b, #7326c5);
+      background-size: 300% 300%;
+      animation: gradientShift 10s ease infinite;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 50px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      position: fixed;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 22px;
+    }
+
+    .logo img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      filter: drop-shadow(0 0 10px #9c27b0);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #a855f7;
+    }
+
+    .connect-btn {
+      padding: 10px 18px;
+      background: linear-gradient(45deg, #6a00ff, #b517ff);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .connect-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 15px #b517ff, 0 0 25px #6a00ff;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      margin-top: 120px;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 700;
+      color: #c084fc;
+      text-shadow: 0 0 20px rgba(155, 0, 255, 0.6);
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #d1c4e9;
+      margin-top: 15px;
+    }
+
+    .hero-buttons {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-buttons button {
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 30px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: linear-gradient(45deg, #a855f7, #6b21a8);
+    }
+
+    .hero-buttons button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 20px #a855f7;
+    }
+
+    /* ===== FEATURES ===== */
+    .features {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin-top: 80px;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      width: 260px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 25px #9c27b0;
+    }
+
+    .card h3 {
+      color: #a855f7;
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .card p {
+      color: #ddd;
+      font-size: 14px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      color: #aaa;
+      margin-top: 100px;
+      padding: 20px;
+      font-size: 14px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 34px; }
+      .hero p { font-size: 16px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav>
+    <div class="logo">
+      <img src="Defi_logo_2-removebg-preview.png" alt="Logo">
+      <span>DeFi Router</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="demo.html">Transaction</a>
+      <a href="#">Swap</a>
+      <a href="stake.html">Stake</a>
+      <a href="crosschain.html">Cross-Chain</a>
+      <a href="help.html">Help</a>
+      <a href="about.html">About</a>
+    </div>
+    <button class="connect-btn" onclick="connectWallet()">🔗 Connect Wallet</button>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <h1>DeFi Router Portal</h1>
+    <p>Your gateway to secure, AI-powered blockchain transactions across multiple networks.</p>
+
+    <div class="hero-buttons">
+      <button onclick="window.location.href='demo.html'">Start Trading</button>
+      <button onclick="window.location.href='stake.html'">Stake Tokens</button>
+      <button onclick="window.location.href='crosschain.html'">Cross-Chain</button>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES SECTION ===== -->
+  <div class="features">
+    <div class="card">
+      <h3>⚡ Lightning Fast</h3>
+      <p>Execute transactions in seconds with optimized routing.</p>
+    </div>
+    <div class="card">
+      <h3>🛡️ AI Security</h3>
+      <p>Advanced risk detection protects every transaction.</p>
+    </div>
+    <div class="card">
+      <h3>🌐 Multi-Chain</h3>
+      <p>Bridge assets across 5+ blockchain networks.</p>
+    </div>
+    <div class="card">
+      <h3>💰 Earn Rewards</h3>
+      <p>Stake tokens and earn up to 12.5% APY.</p>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    © 2025 DeFi Router. All Rights Reserved.
+  </footer>
+
+  <script>
+    function connectWallet() {
+      alert("🔗 Wallet connection feature coming soon!");
+    }
+  </script>
+
+</body>
+</html>
